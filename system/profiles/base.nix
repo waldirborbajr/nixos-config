@@ -136,7 +136,19 @@ in {
     extra-trusted-public-keys = [
       "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
     ];
+
+    # Build: 4 núcleos, 2 jobs × 2 cores = 4 no total.
+    max-jobs = 2;
+    cores = 2;
+    # Downloads paralelos do cache (mais rápido que o padrão de 25).
+    http-connections = 50;
+    max-substitution-jobs = 32;
   };
+
+  # Swap em RAM comprimida: o mac2011 não tem swap em disco, e um pico de
+  # compilação estoura a memória e o OOM mata o processo. Não acelera o
+  # build, só impede que ele morra.
+  zramSwap.enable = true;
 
   # ==================== PACKAGES (núcleo mínimo, fora do painel de features) ====================
   # Regra de dono único: tem config própria (dotfile/programs.*.settings)
