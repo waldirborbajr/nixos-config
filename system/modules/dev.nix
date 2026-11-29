@@ -149,6 +149,7 @@
         cargo-audit
         cargo-outdated
         bacon
+        git-cliff # changelog a partir de commits convencionais
 
         # ── Aceleração de build / link ────────────────────────────────
         mold
