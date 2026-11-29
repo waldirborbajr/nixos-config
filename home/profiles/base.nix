@@ -77,7 +77,7 @@
       nmap
       which
       gawk
-      yt-dlp
+      # yt-dlp
       traceroute
       dnsutils
       xz
