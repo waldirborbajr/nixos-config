@@ -61,6 +61,14 @@ if [ "${BASH_VERSINFO[0]:-0}" -lt 4 ]; then
   exit 1
 fi
 
+# PATH do Nix: no macOS o zsh/terminal nem sempre carrega o ambiente do Nix,
+# então `nix` e `home-manager` não são achados. Adiciona os diretórios padrão
+# só se existirem (inofensivo em Linux, onde já estão no PATH).
+for d in "$HOME/.nix-profile/bin" /nix/var/nix/profiles/default/bin; do
+  [ -d "$d" ] && case ":$PATH:" in *":$d:"*) ;; *) PATH="$d:$PATH" ;; esac
+done
+export PATH
+
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
