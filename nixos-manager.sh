@@ -47,6 +47,20 @@
 # delete them (the default branch and the currently checked-out branch
 # are always kept, never offered for deletion).
 
+# ---------- bash >= 4 (macOS vem com bash 3.2 da Apple, sem arrays associativos) ----------
+# Se o bash em execução for antigo, reexecuta o próprio script com um bash moderno:
+# 1) bash do Homebrew, 2) bash do Nix, 3) qualquer bash 4+ no PATH.
+if [ "${BASH_VERSINFO[0]:-0}" -lt 4 ]; then
+  for cand in /opt/homebrew/bin/bash /usr/local/bin/bash; do
+    if [ -x "$cand" ]; then exec "$cand" "$0" "$@"; fi
+  done
+  NIX_BIN="$(command -v nix 2>/dev/null || true)"
+  [ -z "$NIX_BIN" ] && [ -x /nix/var/nix/profiles/default/bin/nix ] && NIX_BIN=/nix/var/nix/profiles/default/bin/nix
+  if [ -n "$NIX_BIN" ]; then exec "$NIX_BIN" shell nixpkgs#bash --command bash "$0" "$@"; fi
+  echo "nixos-manager: precisa de bash >= 4 (instale com 'brew install bash' ou rode via nix)." >&2
+  exit 1
+fi
+
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
