@@ -103,10 +103,12 @@
 
     # ---------- ~/.zshenv (fora do ZDOTDIR) ----------
     envExtra = lib.mkMerge [
-      # Só macOS: um shell pai pode deixar __HM_SESS_VARS_SOURCED exportado;
-      # o hm-session-vars sai cedo e o PATH do ~/.nix-profile nunca é montado.
+      # Só macOS: o PATH do Nix é exportado diretamente, sem depender do
+      # hm-session-vars (que sai cedo se __HM_SESS_VARS_SOURCED já estiver
+      # herdado de um shell pai).
       # Linux não recebe esta linha — comportamento idêntico ao atual.
-      (lib.mkIf pkgs.stdenv.hostPlatform.isDarwin (lib.mkBefore "unset __HM_SESS_VARS_SOURCED\n"))
+      (lib.mkIf pkgs.stdenv.hostPlatform.isDarwin (lib.mkBefore
+        "export PATH=\"$HOME/.nix-profile/bin:/nix/var/nix/profiles/default/bin:$PATH\"\nunset __HM_SESS_VARS_SOURCED\n"))
       ''
       # zsh-autosuggestions envolve todo widget ligado a tecla. Sem excluir
       # clear-screen, o Ctrl+L passa pelo wrapper e quebra. Lista padrão
