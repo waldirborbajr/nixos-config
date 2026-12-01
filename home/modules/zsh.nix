@@ -108,65 +108,65 @@
       # herdado de um shell pai).
       # Linux não recebe esta linha — comportamento idêntico ao atual.
       (lib.mkIf pkgs.stdenv.hostPlatform.isDarwin (lib.mkBefore
-        "export PATH=\"$HOME/.nix-profile/bin:/nix/var/nix/profiles/default/bin:$PATH\"\nunset __HM_SESS_VARS_SOURCED\n"))
+          "export PATH=\"$HOME/.nix-profile/bin:/nix/var/nix/profiles/default/bin:$PATH\"\nunset __HM_SESS_VARS_SOURCED\n"))
       ''
-      # zsh-autosuggestions envolve todo widget ligado a tecla. Sem excluir
-      # clear-screen, o Ctrl+L passa pelo wrapper e quebra. Lista padrão
-      # do plugin + clear-screen (definida antes do plugin carregar).
-      ZSH_AUTOSUGGEST_IGNORE_WIDGETS=(orig-\* beep run-help set-local-history which-command yank yank-pop zle-\* clear-screen)
-      # ---------- XDG base directories ----------
-      export XDG_CACHE_HOME=''${XDG_CACHE_HOME:-$HOME/.cache}
-      export XDG_CONFIG_HOME=''${XDG_CONFIG_HOME:-$HOME/.config}
-      export XDG_DATA_HOME=''${XDG_DATA_HOME:-$HOME/.local/share}
-      export XDG_STATE_HOME=''${XDG_STATE_HOME:-$HOME/.local/state}
+        # zsh-autosuggestions envolve todo widget ligado a tecla. Sem excluir
+        # clear-screen, o Ctrl+L passa pelo wrapper e quebra. Lista padrão
+        # do plugin + clear-screen (definida antes do plugin carregar).
+        ZSH_AUTOSUGGEST_IGNORE_WIDGETS=(orig-\* beep run-help set-local-history which-command yank yank-pop zle-\* clear-screen)
+        # ---------- XDG base directories ----------
+        export XDG_CACHE_HOME=''${XDG_CACHE_HOME:-$HOME/.cache}
+        export XDG_CONFIG_HOME=''${XDG_CONFIG_HOME:-$HOME/.config}
+        export XDG_DATA_HOME=''${XDG_DATA_HOME:-$HOME/.local/share}
+        export XDG_STATE_HOME=''${XDG_STATE_HOME:-$HOME/.local/state}
 
-      # ZDOTDIR — reforça o valor (HM já escreve .zshrc em dotDir)
-      export ZDOTDIR=''${ZDOTDIR:-${config.xdg.configHome}/zsh}
+        # ZDOTDIR — reforça o valor (HM já escreve .zshrc em dotDir)
+        export ZDOTDIR=''${ZDOTDIR:-${config.xdg.configHome}/zsh}
 
-      # History dir
-      [[ -d "${config.xdg.stateHome}/zsh" ]] || mkdir -p "${config.xdg.stateHome}/zsh"
+        # History dir
+        [[ -d "${config.xdg.stateHome}/zsh" ]] || mkdir -p "${config.xdg.stateHome}/zsh"
 
-      # ---------- Pager ----------
-      if command -v bat >/dev/null 2>&1; then
-        export MANPAGER="bat -l man -p"
-      elif command -v batcat >/dev/null 2>&1; then
-        export MANPAGER="batcat -l man -p"
-      fi
+        # ---------- Pager ----------
+        if command -v bat >/dev/null 2>&1; then
+          export MANPAGER="bat -l man -p"
+        elif command -v batcat >/dev/null 2>&1; then
+          export MANPAGER="batcat -l man -p"
+        fi
 
-      # ---------- GPG ----------
-      [[ -t 0 ]] && export GPG_TTY=$(tty)
+        # ---------- GPG ----------
+        [[ -t 0 ]] && export GPG_TTY=$(tty)
 
-      # ---------- Starship ----------
-      export STARSHIP_CONFIG="${config.xdg.configHome}/zsh/starship.toml"
+        # ---------- Starship ----------
+        export STARSHIP_CONFIG="${config.xdg.configHome}/zsh/starship.toml"
 
-      # ---------- PATH ----------
-      typeset -U path
+        # ---------- PATH ----------
+        typeset -U path
 
-      # Home Manager session vars (standalone)
-      if [[ -f "$HOME/.nix-profile/etc/profile.d/hm-session-vars.sh" ]]; then
-        source "$HOME/.nix-profile/etc/profile.d/hm-session-vars.sh"
-      fi
+        # Home Manager session vars (standalone)
+        if [[ -f "$HOME/.nix-profile/etc/profile.d/hm-session-vars.sh" ]]; then
+          source "$HOME/.nix-profile/etc/profile.d/hm-session-vars.sh"
+        fi
 
-      # Personal binaries/scripts
-      export PATH="$HOME/.local/bin:$PATH"
+        # Personal binaries/scripts
+        export PATH="$HOME/.local/bin:$PATH"
 
-      # Rust
-      # ~/.cargo/bin NO FIM do PATH: cargo install (espup etc.) funciona sem
-      # sobrepor o toolchain do rust-bin (que fica na frente).
-      typeset -gU path
-      path+=("$HOME/.cargo/bin")
-      export CARGO_HOME="$HOME/.cargo"
+        # Rust
+        # ~/.cargo/bin NO FIM do PATH: cargo install (espup etc.) funciona sem
+        # sobrepor o toolchain do rust-bin (que fica na frente).
+        typeset -gU path
+        path+=("$HOME/.cargo/bin")
+        export CARGO_HOME="$HOME/.cargo"
 
-      # Go
-      export PATH="/usr/local/go/bin:$PATH"
-      export GOPATH="$HOME/go"
-      export PATH=$PATH:$GOPATH/bin
+        # Go
+        export PATH="/usr/local/go/bin:$PATH"
+        export GOPATH="$HOME/go"
+        export PATH=$PATH:$GOPATH/bin
 
-      # Hide computer name in terminal
-      export DEFAULT_USER="$(whoami)"
+        # Hide computer name in terminal
+        export DEFAULT_USER="$(whoami)"
 
-      # DEVBOX
-      export PATH="$HOME/.local/devbox/bin:$PATH"
+        # DEVBOX
+        export PATH="$HOME/.local/devbox/bin:$PATH"
       ''
     ];
 
