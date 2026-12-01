@@ -291,6 +291,14 @@ detect_home_attr() {
   # instead of requiring an exact HOST_ATTR_TO_MACHINE-style entry.
   local machine
   machine="$(hostname -s 2>/dev/null || cat /etc/hostname 2>/dev/null || true)"
+  # Só existe uma configuração de Mac no flake (borba@macbook). Em Darwin,
+  # identifica por uname em vez de depender do nome da máquina (que pode
+  # não conter "macbook").
+  if [ "$(uname -s 2>/dev/null)" = "Darwin" ]; then
+    echo "macbook"
+    return 0
+  fi
+
   [ -z "$machine" ] && return 1
 
   case "$(printf '%s' "$machine" | tr '[:upper:]' '[:lower:]')" in
