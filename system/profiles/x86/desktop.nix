@@ -16,7 +16,7 @@
       duf
       psmisc
       nitch
-      leaf
+      fastfetch # 'leaf' removido do nixpkgs (unmaintained)
       ghgrab
       kew
 
@@ -34,6 +34,9 @@
       libcxx
     ]
     ++ [
+      # mpvpaper: niri usa swaybg pra wallpaper, mpvpaper ficou sem uso —
+      # candidato a corte, mantido por enquanto.
+      mpvpaper
       hyprlax # dynamic/parallax wallpaper daemon
       satty # anotação de screenshot (já tem swappy — candidato a corte)
       pear-desktop # youtube music com suporte a mpris

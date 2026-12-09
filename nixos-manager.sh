@@ -895,7 +895,7 @@ build_flake() {
   git_sync_pull
 
   step 4 5 "Applying rebuild — ${C_TEAL}$(label_for_attr "$FLAKE_ATTR")${C_RESET} ${C_OVERLAY}(${FLAKE_ATTR})${C_RESET}"
-  run_nh_os switch
+  run_nh_os switch || return 1
   ok "Rebuild complete on $(label_for_attr "$FLAKE_ATTR") (${FLAKE_ATTR})."
 
   step 5 5 "Pushing pending changes"
@@ -916,7 +916,7 @@ build_flake_dry() {
   git_sync_pull
 
   step 3 3 "Test build (not activated) — ${C_TEAL}$(label_for_attr "$FLAKE_ATTR")${C_RESET} ${C_OVERLAY}(${FLAKE_ATTR})${C_RESET}"
-  run_nh_os build
+  run_nh_os build || return 1
   ok "Test build complete — nothing was activated. Result in ./result"
 }
 
@@ -943,7 +943,7 @@ update_system() {
   git_commit_if_dirty
 
   step 6 7 "Applying rebuild — ${C_TEAL}$(label_for_attr "$FLAKE_ATTR")${C_RESET} ${C_OVERLAY}(${FLAKE_ATTR})${C_RESET}"
-  run_nh_os switch
+  run_nh_os switch || return 1
   ok "System updated on $(label_for_attr "$FLAKE_ATTR") (${FLAKE_ATTR})."
 
   step 7 7 "Pushing pending changes"
