@@ -18,7 +18,7 @@
   ...
 }: let
   pkill =
-    if pkgs.stdenv.isLinux
+    if pkgs.stdenv.hostPlatform.isLinux
     then "${pkgs.procps}/bin/pkill"
     else "/usr/bin/pkill";
   configs = ../../configs/helix;
