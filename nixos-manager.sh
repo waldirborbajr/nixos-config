@@ -1138,7 +1138,7 @@ build_home_macbook() {
     home-manager switch --flake ".#borba@macbook"
   else
     warn "home-manager not on PATH yet — running it via 'nix run' instead."
-    nix run home-manager/release-26.05 -- switch --flake ".#borba@macbook"
+    nix run home-manager/release-26.11 -- switch --flake ".#borba@macbook"
   fi
   ok "home-manager switch complete for borba@macbook."
 
