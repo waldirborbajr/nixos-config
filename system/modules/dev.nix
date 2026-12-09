@@ -83,7 +83,7 @@
     (lib.mkIf config.development.languages.go.enable {
       # Somente ferramentas específicas do ecossistema Go.
       environment.systemPackages = with pkgs; [
-        go_1_25
+        go # alias do toolchain atual (go_1_25 removido no nixpkgs 26.11)
         gopls
         gotools
         gomodifytags
