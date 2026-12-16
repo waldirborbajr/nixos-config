@@ -18,7 +18,13 @@
     [user]
       name = Waldir Borba Junior
       email = wborbajr@gmail.com
-      signingkey = ~/.ssh/id_ed25519.pub
+      signingkey = ~/.ssh/id_ed25519_github.pub
+    [gpg]
+      format = ssh
+    [commit]
+      gpgsign = true
+    [tag]
+      gpgsign = true
     [init]
       defaultBranch = main
     [core]

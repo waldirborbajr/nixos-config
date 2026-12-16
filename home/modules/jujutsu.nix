@@ -14,8 +14,9 @@
       };
 
       signing = {
-        backend = "gpg";
+        backend = "ssh";
         behavior = "own";
+        key = "~/.ssh/id_ed25519_github.pub";
       };
 
       aliases = {
