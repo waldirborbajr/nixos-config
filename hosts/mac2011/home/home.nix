@@ -48,9 +48,9 @@
           pkgs.libGL
           pkgs.libxkbcommon
           pkgs.wayland
-          pkgs.xorg.libX11
-          pkgs.xorg.libXcursor
-          pkgs.xorg.libXi
+          pkgs.libx11
+          pkgs.libxcursor
+          pkgs.libxi
         ]}
       '';
     })

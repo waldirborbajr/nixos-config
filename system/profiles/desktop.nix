@@ -56,7 +56,7 @@
   # ==================== GREETD + REGREET ====================
   services.greetd.enable = true;
 
-  programs.regreet = {
+  services.displayManager.regreet = {
     enable = true;
 
     theme = {
