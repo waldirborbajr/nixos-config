@@ -148,7 +148,13 @@ in {
   # Swap em RAM comprimida: o mac2011 não tem swap em disco, e um pico de
   # compilação estoura a memória e o OOM mata o processo. Não acelera o
   # build, só impede que ele morra.
-  zramSwap.enable = true;
+  zramSwap = {
+    enable = true;
+    memoryPercent = 50; # antes: 200% (zram ocupando mais RAM do que o necessário)
+  };
+
+  # Swappiness alto: com zram (RAM comprimida), trocar páginas frias é barato.
+  boot.kernel.sysctl."vm.swappiness" = 180;
 
   # ==================== PACKAGES (núcleo mínimo, fora do painel de features) ====================
   # Regra de dono único: tem config própria (dotfile/programs.*.settings)
