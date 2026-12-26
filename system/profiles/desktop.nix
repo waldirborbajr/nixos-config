@@ -116,6 +116,27 @@
 
   services.displayManager.defaultSession = "niri";
   services.power-profiles-daemon.enable = true;
+
+  # Perfil padrão "balanced" a cada boot (PPD não tem opção declarativa de default).
+  systemd.services.power-profile-default = {
+    description = "Define o perfil de energia padrão (balanced)";
+    wantedBy = ["multi-user.target"];
+    after = ["power-profiles-daemon.service"];
+    requires = ["power-profiles-daemon.service"];
+    serviceConfig = {
+      Type = "oneshot";
+      ExecStart = "${pkgs.power-profiles-daemon}/bin/powerprofilesctl set balanced";
+    };
+  };
+
+  # Escalonador sched_ext (lavd) — exige kernel com sched_ext (linuxPackages_latest já tem).
+  services.scx = {
+    enable = true;
+    scheduler = "scx_lavd";
+  };
+
+  # Kernel com preempção total (latência de desktop).
+  boot.kernelParams = ["preempt=full"];
   programs.dconf.enable = true;
 
   # ==================== IMPRESSÃO / DESCOBERTA NA REDE ====================
