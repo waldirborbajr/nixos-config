@@ -1,7 +1,6 @@
 # hosts/mac2011/home/home.nix
 {
   pkgs,
-  pkgs-unstable,
   ...
 }: {
   imports = [
@@ -35,26 +34,5 @@
     gnome-text-editor
     librewolf
     vlc
-
-    # ZapFast (cliente WhatsApp não oficial) — só mac2011, do nixpkgs-unstable.
-    # glutin precisa das libs de Wayland/EGL via LD_LIBRARY_PATH e, neste build,
-    # do backend X11 (XWayland) — sem isso: "provided display handle is not supported".
-    (pkgs.symlinkJoin {
-      name = "zapfast";
-      paths = [pkgs-unstable.zapfast];
-      nativeBuildInputs = [pkgs.makeWrapper];
-      postBuild = ''
-        wrapProgram $out/bin/zapfast \
-          --set WINIT_UNIX_BACKEND x11 \
-          --prefix LD_LIBRARY_PATH : ${pkgs.lib.makeLibraryPath [
-          pkgs.libGL
-          pkgs.libxkbcommon
-          pkgs.wayland
-          pkgs.libx11
-          pkgs.libxcursor
-          pkgs.libxi
-        ]}
-      '';
-    })
   ];
 }
