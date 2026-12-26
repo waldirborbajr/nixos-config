@@ -130,9 +130,9 @@
   };
 
   # Escalonador sched_ext (lavd) — exige kernel com sched_ext (linuxPackages_latest já tem).
-  services.scx = {
+  services.scx-loader = {
     enable = true;
-    scheduler = "scx_lavd";
+    config.default_sched = "scx_lavd";
   };
 
   # Kernel com preempção total (latência de desktop).
