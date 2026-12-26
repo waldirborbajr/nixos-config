@@ -36,6 +36,23 @@
     librewolf
     vlc
     # ZapFast (cliente WhatsApp não oficial) — só mac2011, do nixpkgs-unstable.
-    pkgs-unstable.zapfast
+    # zapfast precisa das libs de Wayland/EGL em runtime (glutin usa dlopen).
+    # Sem elas: "provided display handle is not supported" no niri.
+    (pkgs.symlinkJoin {
+      name = "zapfast";
+      paths = [pkgs-unstable.zapfast];
+      nativeBuildInputs = [pkgs.makeWrapper];
+      postBuild = ''
+        wrapProgram $out/bin/zapfast \
+          --prefix LD_LIBRARY_PATH : ${pkgs.lib.makeLibraryPath [
+          pkgs.libGL
+          pkgs.libxkbcommon
+          pkgs.wayland
+          pkgs.xorg.libX11
+          pkgs.xorg.libXcursor
+          pkgs.xorg.libXi
+        ]}
+      '';
+    })
   ];
 }
